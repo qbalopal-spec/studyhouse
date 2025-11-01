@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Rooms - Sigma Study House</title>
+    <meta name="description" content="Book premium study rooms and meeting spaces in Amman. Private rooms, group study areas, and professional meeting facilities.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+Pro:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'sigma-teal': '#1B4B5A',
+                        'sigma-coral': '#E67E5B',
+                        'sigma-sage': '#8FA68E',
+                        'sigma-charcoal': '#2C3E50',
+                        'sigma-gray': '#6B7280',
+                        'sigma-light': '#F8F9FA'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'serif': ['Source Serif Pro', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1B4B5A 0%, #2C5F6F 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(27, 75, 90, 0.3);
+        }
+        
+        .btn-secondary {
+            border: 2px solid #1B4B5A;
+            color: #1B4B5A;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #1B4B5A;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #1B4B5A 0%, #E67E5B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #E67E5B;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.translate-x-full {
+            transform: translateX(100%);
+        }
+        
+        .mobile-menu:not(.translate-x-full) {
+            transform: translateX(0);
+        }
+        
+        .calendar-day {
+            transition: all 0.2s ease;
+        }
+        
+        .calendar-day:hover:not(.empty):not(.cursor-not-allowed) {
+            background-color: rgba(27, 75, 90, 0.1);
+        }
+        
+        .calendar-day.selected {
+            background-color: #1B4B5A !important;
+            color: white !important;
+        }
+        
+        .booking-step {
+            display: none;
+        }
+        
+        .booking-step.active {
+            display: block;
+        }
+        
+        .progress-step {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .progress-step.completed {
+            background: #1B4B5A;
+        }
+        
+        .room-filter {
+            transition: all 0.3s ease;
+        }
+        
+        .room-filter.active {
+            background: #1B4B5A;
+            color: white;
+        }
+        
+        .room-card {
+            opacity: 1;
+            transform: scale(1);
+            transition: all 0.3s ease;
+        }
+        
+        .room-card.hidden {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+        }
+        
+        .price-display {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1B4B5A;
+        }
+        
+        #scroll-top-btn {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        #scroll-top-btn.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .rtl {
+            direction: rtl;
+            text-align: right;
+        }
+        
+        .rtl .nav-link::after {
+            left: auto;
+            right: 0;
+        }
+    </style>
+</head>
+<body class="font-inter text-sigma-charcoal bg-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="index.html">
+                        <img src="resources/logo-sigma.png" alt="Sigma Study House" class="h-10 w-auto">
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link text-sigma-charcoal hover:text-sigma-teal font-medium">Home</a>
+                    <a href="rooms.html" class="nav-link text-sigma-teal font-medium active">Rooms</a>
+                    <a href="courses.html" class="nav-link text-sigma-charcoal hover:text-sigma-teal font-medium">Courses</a>
+                    <a href="about.html" class="nav-link text-sigma-charcoal hover:text-sigma-teal font-medium">About</a>
+                    <a href="index.html#contact" class="nav-link text-sigma-charcoal hover:text-sigma-teal font-medium">Contact</a>
+                </div>
+                
+                <!-- Language Switcher -->
+                <div class="hidden md:flex items-center space-x-2">
+                    <button class="lang-btn px-3 py-1 rounded-md text-sm font-medium transition-colors active" data-lang="en">EN</button>
+                    <button class="lang-btn px-3 py-1 rounded-md text-sm font-medium transition-colors hover:bg-sigma-light" data-lang="ar">AR</button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="p-2 rounded-md text-sigma-charcoal hover:bg-sigma-light">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed top-16 right-0 w-64 h-screen bg-white shadow-lg transform translate-x-full md:hidden z-40">
+            <div class="p-6 space-y-4">
+                <a href="index.html" class="block text-sigma-charcoal hover:text-sigma-teal font-medium">Home</a>
+                <a href="rooms.html" class="block text-sigma-teal font-medium">Rooms</a>
+                <a href="courses.html" class="block text-sigma-charcoal hover:text-sigma-teal font-medium">Courses</a>
+                <a href="about.html" class="block text-sigma-charcoal hover:text-sigma-teal font-medium">About</a>
+                <a href="index.html#contact" class="block text-sigma-charcoal hover:text-sigma-teal font-medium">Contact</a>
+                <div class="pt-4 border-t border-gray-200">
+                    <div class="flex space-x-2">
+                        <button class="lang-btn px-3 py-1 rounded-md text-sm font-medium transition-colors active" data-lang="en">EN</button>
+                        <button class="lang-btn px-3 py-1 rounded-md text-sm font-medium transition-colors hover:bg-sigma-light" data-lang="ar">AR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-br from-sigma-light to-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center animate-on-scroll">
+                <h1 class="text-4xl md:text-5xl font-bold text-sigma-charcoal mb-6">
+                    Premium <span class="text-gradient">Study Spaces</span>
+                </h1>
+                <p class="text-xl text-sigma-gray max-w-3xl mx-auto mb-8">
+                    Choose from our variety of professional study environments designed for focus, collaboration, and success.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Room Filters -->
+    <section class="py-8 bg-white border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="room-filter active px-6 py-3 rounded-lg font-medium transition-colors" data-filter="all">
+                    All Rooms
+                </button>
+                <button class="room-filter px-6 py-3 rounded-lg font-medium transition-colors hover:bg-sigma-light" data-filter="solo">
+                    Private Rooms
+                </button>
+                <button class="room-filter px-6 py-3 rounded-lg font-medium transition-colors hover:bg-sigma-light" data-filter="meeting">
+                    Meeting Rooms
+                </button>
+                <button class="room-filter px-6 py-3 rounded-lg font-medium transition-colors hover:bg-sigma-light" data-filter="social">
+                    Social Areas
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Grid -->
+    <section class="py-16 bg-sigma-light">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Solo Room 1 -->
+                <div class="room-card card-hover bg-white rounded-xl overflow-hidden shadow-lg" data-category="solo">
+                    <div class="h-48 bg-gradient-to-br from-blue-400 to-blue-600 relative overflow-hidden">
+                        <img src="resources/room-solo-1.jpg" alt="Private Study Room" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-green-500 text-white px-2 py-1 rounded-full text-xs font-medium">Available</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-sigma-charcoal mb-2">Private Study Room</h3>
+                        <p class="text-sigma-gray mb-4">Quiet individual study space with desk, chair, and power outlets. Perfect for focused work.</p>
+                        
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center text-sm text-sigma-gray">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                Wasfi Al-Tal Street, Khalda
+                            </div>
+                            <div class="flex items-center text-sm text-sigma-gray">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                24/7 Access
+                            </div>
+                            <div class="flex items-center text-sm text-sigma-gray">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                                </svg>
+                                High-speed WiFi
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-2xl font-bold text-sigma-teal">$15<span class="text-sm font-normal text-sigma-gray">/hour</span></div>
+                            <div class="text-sm text-sigma-gray">Capacity: 1 person</div>
+                        </div>
+                        
+                        <button class="btn-primary w-full py-3 rounded-lg text-white font-semibold" onclick="openBookingModal('solo-room-1', 'Private Study Room', 15)">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Meeting Room 1 -->
+                <div class="room-card card-hover bg-white rounded-xl overflow-hidden shadow-lg" data-category="meeting">
+                    <div class="h-48 bg-gradient-to-br from-green-400 to-green-600 relative overflow-hidden">
+                        <img src="resources/room-meeting-1.jpg" alt="Meeting Room" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-yellow-500 text-white px-2 py-1 rounded-full text-xs font-medium">Busy</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-sigma-charcoal mb-2">Meeting Room Alpha</h3>
+                        <p class="text-sigma-gray mb-4">Professional meeting space with conference table, whiteboard, and presentation screen.</p>
+                        
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center text-sm text-sigma-gray">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                Wasfi Al-Tal Street, Khalda
+                            </div>
+                            <div class="flex items-center text-sm text-sigma-gray">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                                Presentation Screen
+                            </div>
+                            <div class="flex items-center text-sm text-sigma-gray">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                                Whiteboard & Markers
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-2xl font-bold text-sigma-teal">$25<span class="text-sm font-normal text-sigma-gray">/hour</span></div>
+                            <div class="text-sm text-sigma-gray">Capacity: 8 people</div>
+                        </div>
+                        
+                        <button class="btn-secondary w-full py-3 rounded-lg font-semibold" onclick="openBookingModal('meeting-room-alpha', 'Meeting Room Alpha', 25)">
+                            Check Availability
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Social Area -->
+                <div class="room-card card-hover bg-white rounded-xl overflow-hidden shadow-lg" data-category="social">
+                    <div class="h-48 bg-gradient-to-br from-purple-400 to-purple-600 relative overflow-hidden">
+                        <img src="https://kimi-web-img.moonshot.cn/img/images.steelcase.com/c0bc5c1e599b410afd35541def56a4f0830eb279.jpg" alt="Social Study Area" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-green-500 text-white px-2 py-1 rounded-full text-xs font-medium">Available</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-sigma-charcoal mb-2">Collaborative Lounge</h3>
+                        <p class="text-sigma-gray mb-4">Open study area with comfortable seating, perfect for group discussions and casual learning.</p>
+                        
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center text-sm text-sigma-gray">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                Wasfi Al-Tal Street, Khalda
+                            </div>
+                            <div class="flex items-center text-sm text-sigma-gray">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2m-9 0h10m-10 0a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V6a2 2 0 00-2-2M9 12l2 2 4-4"></path>
+                                </svg>
+                                Comfortable Seating
+                            </div>
+                            <div class="flex items-center text-sm text-sigma-gray">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                Coffee & Snacks
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-2xl font-bold text-sigma-teal">$10<span class="text-sm font-normal text-sigma-gray">/hour</span></div>
+                            <div class="text-sm text-sigma-gray">Capacity: 15 people</div>
+                        </div>
+                        
+                        <button class="btn-primary w-full py-3 rounded-lg text-white font-semibold" onclick="openBookingModal('collaborative-lounge', 'Collaborative Lounge', 10)">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Additional Solo Room -->
+                <div class="room-card card-hover bg-white rounded-xl overflow-hidden shadow-lg" data-category="solo">
+                    <div class="h-48 bg-gradient-to-br from-indigo-400 to-indigo-600 relative overflow-hidden">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.cubicles.com/4cbecdc2d2983a1266b45432270129fc44745d43.jpg" alt="Premium Solo Room" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-green-500 text-white px-2 py-1 rounded-full text-xs font-medium">Available</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-sigma-charcoal mb-2">Premium Solo Room</h3>
+                        <p class="text-sigma-gray mb-4">Enhanced private study space with ergonomic furniture and premium amenities.</p>
+                        
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center text-sm text-sigma-gray">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                Wasfi Al-Tal Street, Khalda
+                            </div>
+                            <div class="flex items-center text-sm text-sigma-gray">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                                </svg>
+                                Ergonomic Chair
+                            </div>
+                            <div class="flex items-center text-sm text-sigma-gray">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                                Large Monitor
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-2xl font-bold text-sigma-teal">$20<span class="text-sm font-normal text-sigma-gray">/hour</span></div>
+                            <div class="text-sm text-sigma-gray">Capacity: 1 person</div>
+                        </div>
+                        
+                        <button class="btn-primary w-full py-3 rounded-lg text-white font-semibold" onclick="openBookingModal('premium-solo-room', 'Premium Solo Room', 20)">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Additional Meeting Room -->
+                <div class="room-card card-hover bg-white rounded-xl overflow-hidden shadow-lg" data-category="meeting">
+                    <div class="h-48 bg-gradient-to-br from-red-400 to-red-600 relative overflow-hidden">
+                        <img src="https://kimi-web-img.moonshot.cn/img/blog.webex.com/6e2ba7ec093c4393ebec613731c85cf48db7ea4f.jpg" alt="Executive Meeting Room" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-green-500 text-white px-2 py-1 rounded-full text-xs font-medium">Available</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-sigma-charcoal mb-2">Executive Boardroom</h3>
+                        <p class="text-sigma-gray mb-4">High-end meeting space with premium furnishings and advanced presentation technology.</p>
+                        
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center text-sm text-sigma-gray">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                Wasfi Al-Tal Street, Khalda
+                            </div>
+                            <div class="flex items-center text-sm text-sigma-gray">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                                75" 4K Display
+                            </div>
+                            <div class="flex items-center text-sm text-sigma-gray">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+                                </svg>
+                                Video Conference Setup
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-2xl font-bold text-sigma-teal">$40<span class="text-sm font-normal text-sigma-gray">/hour</span></div>
+                            <div class="text-sm text-sigma-gray">Capacity: 12 people</div>
+                        </div>
+                        
+                        <button class="btn-primary w-full py-3 rounded-lg text-white font-semibold" onclick="openBookingModal('executive-boardroom', 'Executive Boardroom', 40)">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Additional Social Area -->
+                <div class="room-card card-hover bg-white rounded-xl overflow-hidden shadow-lg" data-category="social">
+                    <div class="h-48 bg-gradient-to-br from-yellow-400 to-orange-600 relative overflow-hidden">
+                        <img src="https://kimi-web-img.moonshot.cn/img/images.steelcase.com/76f93465c3368890f0aec3fb1e5440a67b9b5334.jpg" alt="Study Lounge" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-yellow-500 text-white px-2 py-1 rounded-full text-xs font-medium">Busy</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-sigma-charcoal mb-2">Study Lounge</h3>
+                        <p class="text-sigma-gray mb-4">Relaxed study environment with café-style seating and collaborative workspaces.</p>
+                        
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center text-sm text-sigma-gray">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                Wasfi Al-Tal Street, Khalda
+                            </div>
+                            <div class="flex items-center text-sm text-sigma-gray">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                                Café Tables
+                            </div>
+                            <div class="flex items-center text-sm text-sigma-gray">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                                </svg>
+                                Charging Stations
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-2xl font-bold text-sigma-teal">$8<span class="text-sm font-normal text-sigma-gray">/hour</span></div>
+                            <div class="text-sm text-sigma-gray">Capacity: 20 people</div>
+                        </div>
+                        
+                        <button class="btn-secondary w-full py-3 rounded-lg font-semibold" onclick="openBookingModal('study-lounge', 'Study Lounge', 8)">
+                            Check Availability
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl max-w-2xl w-full max-h-screen overflow-y-auto">
+            <!-- Modal Header -->
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-2xl font-bold text-sigma-charcoal">Book Your Space</h2>
+                    <button onclick="closeBookingModal()" class="text-gray-400 hover:text-gray-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Progress Indicator -->
+                <div class="flex items-center justify-center mt-6 space-x-4">
+                    <div class="progress-step completed"></div>
+                    <div class="w-12 h-0.5 bg-gray-300"></div>
+                    <div class="progress-step"></div>
+                    <div class="w-12 h-0.5 bg-gray-300"></div>
+                    <div class="progress-step"></div>
+                </div>
+                
+                <div class="flex items-center justify-center mt-2 text-sm text-gray-600">
+                    <span>Details</span>
+                    <span class="mx-8">Time</span>
+                    <span>Confirm</span>
+                </div>
+            </div>
+            
+            <!-- Modal Content -->
+            <div class="p-6">
+                <!-- Step 1: Room Details -->
+                <div class="booking-step active" id="step-1">
+                    <div class="mb-6">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-16 h-16 bg-sigma-teal rounded-lg flex items-center justify-center">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 id="modal-room-name" class="text-xl font-bold text-sigma-charcoal">Private Study Room</h3>
+                                <p class="text-sigma-gray">Professional study environment</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-sigma-charcoal mb-2">Full Name</label>
+                                <input type="text" id="booking-name" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-sigma-teal focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-sigma-charcoal mb-2">Email</label>
+                                <input type="email" id="booking-email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-sigma-teal focus:border-transparent">
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mt-4">
+                            <div>
+                                <label class="block text-sm font-medium text-sigma-charcoal mb-2">Phone</label>
+                                <input type="tel" id="booking-phone" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-sigma-teal focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-sigma-charcoal mb-2">Number of People</label>
+                                <select id="booking-people" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-sigma-teal focus:border-transparent">
+                                    <option value="1">1 person</option>
+                                    <option value="2">2 people</option>
+                                    <option value="3">3 people</option>
+                                    <option value="4">4 people</option>
+                                    <option value="5">5+ people</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end">
+                        <button class="btn-primary px-6 py-3 rounded-lg text-white font-semibold next-step">
+                            Next Step
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Date & Time Selection -->
+                <div class="booking-step" id="step-2">
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold text-sigma-charcoal mb-4">Select Date & Time</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="font-medium text-sigma-charcoal mb-3">Choose Date</h4>
+                                <div id="booking-calendar" class="bg-sigma-light rounded-lg p-4">
+                                    <!-- Calendar will be generated by JavaScript -->
+                                </div>
+                                <p class="text-sm text-sigma-gray mt-2">Selected: <span id="selected-date">Please select a date</span></p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-medium text-sigma-charcoal mb-3">Choose Time</h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-center space-x-3">
+                                        <label class="text-sm text-sigma-gray w-16">From:</label>
+                                        <select id="time-from" class="flex-1 px-3 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-sigma-teal focus:border-transparent">
+                                            <option value="08:00">8:00 AM</option>
+                                            <option value="09:00">9:00 AM</option>
+                                            <option value="10:00">10:00 AM</option>
+                                            <option value="11:00">11:00 AM</option>
+                                            <option value="12:00">12:00 PM</option>
+                                            <option value="13:00">1:00 PM</option>
+                                            <option value="14:00">2:00 PM</option>
+                                            <option value="15:00">3:00 PM</option>
+                                            <option value="16:00">4:00 PM</option>
+                                            <option value="17:00">5:00 PM</option>
+                                            <option value="18:00">6:00 PM</option>
+                                            <option value="19:00">7:00 PM</option>
+                                            <option value="20:00">8:00 PM</option>
+                                            <option value="21:00">9:00 PM</option>
+                                            <option value="22:00">10:00 PM</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-3">
+                                        <label class="text-sm text-sigma-gray w-16">To:</label>
+                                        <select id="time-to" class="flex-1 px-3 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-sigma-teal focus:border-transparent">
+                                            <option value="09:00">9:00 AM</option>
+                                            <option value="10:00">10:00 AM</option>
+                                            <option value="11:00">11:00 AM</option>
+                                            <option value="12:00">12:00 PM</option>
+                                            <option value="13:00">1:00 PM</option>
+                                            <option value="14:00">2:00 PM</option>
+                                            <option value="15:00">3:00 PM</option>
+                                            <option value="16:00">4:00 PM</option>
+                                            <option value="17:00">5:00 PM</option>
+                                            <option value="18:00">6:00 PM</option>
+                                            <option value="19:00">7:00 PM</option>
+                                            <option value="20:00">8:00 PM</option>
+                                            <option value="21:00">9:00 PM</option>
+                                            <option value="22:00">10:00 PM</option>
+                                            <option value="23:00">11:00 PM</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="pt-4">
+                                        <label class="block text-sm font-medium text-sigma-charcoal mb-2">Duration</label>
+                                        <div class="flex items-center space-x-2">
+                                            <input type="range" id="duration-slider" min="1" max="8" value="2" class="flex-1">
+                                            <span id="duration-display" class="text-sigma-teal font-semibold">2 hours</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between">
+                        <button class="btn-secondary px-6 py-3 rounded-lg font-semibold prev-step">
+                            Previous
+                        </button>
+                        <button class="btn-primary px-6 py-3 rounded-lg text-white font-semibold next-step">
+                            Next Step
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Confirmation -->
+                <div class="booking-step" id="step-3">
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold text-sigma-charcoal mb-4">Booking Summary</h3>
+                        
+                        <div class="bg-sigma-light rounded-lg p-6 space-y-4">
+                            <div class="flex justify-between">
+                                <span class="text-sigma-gray">Room:</span>
+                                <span id="summary-room-name" class="font-medium">Private Study Room</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sigma-gray">Date:</span>
+                                <span id="summary-date" class="font-medium">March 15, 2025</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sigma-gray">Time:</span>
+                                <span id="summary-time" class="font-medium">10:00 AM - 12:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sigma-gray">Duration:</span>
+                                <span id="summary-duration" class="font-medium">2 hours</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sigma-gray">People:</span>
+                                <span id="summary-people" class="font-medium">1 person</span>
+                            </div>
+                            <hr class="border-gray-300">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sigma-gray">Total:</span>
+                                <span id="summary-total" class="price-display">$30</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                            <h4 class="font-medium text-sigma-charcoal mb-2">Booking Policies:</h4>
+                            <ul class="text-sm text-sigma-gray space-y-1">
+                                <li>• Cancellations must be made at least 2 hours in advance</li>
+                                <li>• Please arrive 5 minutes before your booking time</li>
+                                <li>• Food and drinks are allowed in designated areas only</li>
+                                <li>• Quiet environment must be maintained at all times</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between">
+                        <button class="btn-secondary px-6 py-3 rounded-lg font-semibold prev-step">
+                            Previous
+                        </button>
+                        <button class="btn-primary px-6 py-3 rounded-lg text-white font-semibold" onclick="confirmBooking()">
+                            Confirm Booking
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-sigma-charcoal text-white py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="mb-6">
+                    <img src="resources/logo-sigma.png" alt="Sigma Study House" class="h-12 w-auto mx-auto mb-4">
+                    <p class="text-gray-300 max-w-2xl mx-auto">
+                        Premium study spaces and professional courses designed to support your academic and professional growth in Amman, Jordan.
+                    </p>
+                </div>
+                
+                <div class="border-t border-gray-600 pt-6">
+                    <p class="text-gray-400">
+                        © 2025 Sigma Study House. All rights reserved. | 
+                        <span class="text-sigma-coral">Powered by Innovation</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-top-btn" onclick="scrollToTop()" class="fixed bottom-8 right-8 w-12 h-12 bg-sigma-teal text-white rounded-full shadow-lg hover:bg-sigma-coral transition-all duration-300 z-40">
+        <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+        </svg>
+    </button>
+
+    <!-- Scripts -->
+    <script src="main.js"></script>
+    <script>
+        // Room filtering functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.room-filter');
+            const roomCards = document.querySelectorAll('.room-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const filter = button.dataset.filter;
+                    
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    // Filter rooms
+                    roomCards.forEach(card => {
+                        if (filter === 'all' || card.dataset.category === filter) {
+                            card.classList.remove('hidden');
+                            anime({
+                                targets: card,
+                                opacity: [0, 1],
+                                scale: [0.8, 1],
+                                duration: 400,
+                                easing: 'easeOutQuad',
+                                delay: Math.random() * 200
+                            });
+                        } else {
+                            anime({
+                                targets: card,
+                                opacity: 0,
+                                scale: 0.8,
+                                duration: 300,
+                                easing: 'easeInQuad',
+                                complete: () => {
+                                    card.classList.add('hidden');
+                                }
+                            });
+                        }
+                    });
+                });
+            });
+        });
+        
+        // Booking modal functionality
+        let currentRoomId = '';
+        let currentRoomName = '';
+        let currentRoomPrice = 0;
+        
+        function openBookingModal(roomId, roomName, roomPrice) {
+            currentRoomId = roomId;
+            currentRoomName = roomName;
+            currentRoomPrice = roomPrice;
+            
+            document.getElementById('modal-room-name').textContent = roomName;
+            document.getElementById('summary-room-name').textContent = roomName;
+            
+            document.getElementById('booking-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            
+            // Initialize calendar
+            if (typeof window.SigmaStudyHouse !== 'undefined') {
+                const app = new window.SigmaStudyHouse();
+                app.renderCalendar(document.getElementById('booking-calendar'), 2025, 2); // March 2025
+            }
+        }
+        
+        function closeBookingModal() {
+            document.getElementById('booking-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            
+            // Reset modal
+            document.querySelectorAll('.booking-step').forEach(step => step.classList.remove('active'));
+            document.getElementById('step-1').classList.add('active');
+            
+            document.querySelectorAll('.progress-step').forEach((step, index) => {
+                if (index === 0) step.classList.add('completed');
+                else step.classList.remove('completed');
+            });
+        }
+        
+        function confirmBooking() {
+            // Show success message
+            alert('Booking confirmed! You will receive a confirmation email shortly.');
+            closeBookingModal();
+        }
+        
+        // Duration slider
+        document.addEventListener('DOMContentLoaded', function() {
+            const durationSlider = document.getElementById('duration-slider');
+            const durationDisplay = document.getElementById('duration-display');
+            
+            if (durationSlider && durationDisplay) {
+                durationSlider.addEventListener('input', function() {
+                    const hours = parseInt(this.value);
+                    durationDisplay.textContent = hours === 1 ? '1 hour' : `${hours} hours`;
+                    
+                    // Update summary
+                    const summaryDuration = document.getElementById('summary-duration');
+                    if (summaryDuration) {
+                        summaryDuration.textContent = hours === 1 ? '1 hour' : `${hours} hours`;
+                    }
+                    
+                    // Update total price
+                    const summaryTotal = document.getElementById('summary-total');
+                    if (summaryTotal && currentRoomPrice > 0) {
+                        summaryTotal.textContent = `$${currentRoomPrice * hours}`;
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Sigma Study House</title>
+    <meta name="description" content="Learn about Sigma Study House's mission to provide premium study spaces and professional education in Amman, Jordan. Meet our team and discover our story.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+Pro:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'sigma-teal': '#1B4B5A',
+                        'sigma-coral': '#E67E5B',
+                        'sigma-sage': '#8FA68E',
+                        'sigma-charcoal': '#2C3E50',
+                        'sigma-gray': '#6B7280',
+                        'sigma-light': '#F8F9FA'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'serif': ['Source Serif Pro', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1B4B5A 0%, #2C5F6F 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(27, 75, 90, 0.3);
+        }
+        
+        .btn-secondary {
+            border: 2px solid #1B4B5A;
+            color: #1B4B5A;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #1B4B5A;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #1B4B5A 0%, #E67E5B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #E67E5B;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.translate-x-full {
+            transform: translateX(100%);
+        }
+        
+        .mobile-menu:not(.translate-x-full) {
+            transform: translateX(0);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: #1B4B5A;
+            border-radius: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1.25rem;
+            width: 2px;
+            height: calc(100% - 1rem);
+            background: #E5E7EB;
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .team-card {
+            perspective: 1000px;
+        }
+        
+        .team-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .team-card:hover .team-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .team-card-front,
+        .team-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .team-card-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #1B4B5A 0%, #2C5F6F 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        
+        .facility-hotspot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #E67E5B;
+            border: 3px solid white;
+            border-radius: 50%;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .facility-tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        
+        .facility-hotspot:hover .facility-tooltip {
+            opacity: 1;
+        }
+        
+        #scroll-top-btn {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        #scroll-top-btn.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .rtl {
+            direction: rtl;
+            text-align: right;
+        }
+        
+        .rtl .nav-link::after {
+            left: auto;
+            right: 0;
+        }
+        
+        .rtl .timeline-item {
+            padding-left: 0;
+            padding-right: 2rem;
+        }
+        
+        .rtl .timeline-item::before {
+            left: auto;
+            right: 0;
+        }
+        
+        .rtl .timeline-item::after {
+            left: auto;
+            right: 5px;
+        }
+    </style>
+</head>
+<body class="font-inter text-sigma-charcoal bg-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="index.html">
+                        <img src="resources/logo-sigma.png" alt="Sigma Study House" class="h-10 w-auto">
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link text-sigma-charcoal hover:text-sigma-teal font-medium">Home</a>
+                    <a href="rooms.html" class="nav-link text-sigma-charcoal hover:text-sigma-teal font-medium">Rooms</a>
+                    <a href="courses.html" class="nav-link text-sigma-charcoal hover:text-sigma-teal font-medium">Courses</a>
+                    <a href="about.html" class="nav-link text-sigma-teal font-medium active">About</a>
+                    <a href="index.html#contact" class="nav-link text-sigma-charcoal hover:text-sigma-teal font-medium">Contact</a>
+                </div>
+                
+                <!-- Language Switcher -->
+                <div class="hidden md:flex items-center space-x-2">
+                    <button class="lang-btn px-3 py-1 rounded-md text-sm font-medium transition-colors active" data-lang="en">EN</button>
+                    <button class="lang-btn px-3 py-1 rounded-md text-sm font-medium transition-colors hover:bg-sigma-light" data-lang="ar">AR</button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="p-2 rounded-md text-sigma-charcoal hover:bg-sigma-light">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed top-16 right-0 w-64 h-screen bg-white shadow-lg transform translate-x-full md:hidden z-40">
+            <div class="p-6 space-y-4">
+                <a href="index.html" class="block text-sigma-charcoal hover:text-sigma-teal font-medium">Home</a>
+                <a href="rooms.html" class="block text-sigma-charcoal hover:text-sigma-teal font-medium">Rooms</a>
+                <a href="courses.html" class="block text-sigma-charcoal hover:text-sigma-teal font-medium">Courses</a>
+                <a href="about.html" class="block text-sigma-teal font-medium">About</a>
+                <a href="index.html#contact" class="block text-sigma-charcoal hover:text-sigma-teal font-medium">Contact</a>
+                <div class="pt-4 border-t border-gray-200">
+                    <div class="flex space-x-2">
+                        <button class="lang-btn px-3 py-1 rounded-md text-sm font-medium transition-colors active" data-lang="en">EN</button>
+                        <button class="lang-btn px-3 py-1 rounded-md text-sm font-medium transition-colors hover:bg-sigma-light" data-lang="ar">AR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-br from-sigma-light to-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center animate-on-scroll">
+                <h1 class="text-4xl md:text-5xl font-bold text-sigma-charcoal mb-6">
+                    About <span class="text-gradient">Sigma Study House</span>
+                </h1>
+                <p class="text-xl text-sigma-gray max-w-3xl mx-auto mb-8">
+                    Empowering students and professionals through premium learning environments and expert-led education since 2020.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="animate-on-scroll">
+                    <h2 class="text-3xl font-bold text-sigma-charcoal mb-6">Our Mission</h2>
+                    <p class="text-sigma-gray text-lg mb-6 leading-relaxed">
+                        At Sigma Study House, we believe that the right learning environment makes all the difference. Our mission is to provide students and professionals with premium study spaces, cutting-edge courses, and a supportive community that fosters academic excellence and career growth.
+                    </p>
+                    <p class="text-sigma-gray text-lg leading-relaxed">
+                        We're dedicated to creating an atmosphere where focus meets comfort, where collaboration thrives, and where every individual can achieve their full potential through structured learning and professional development.
+                    </p>
+                </div>
+                
+                <div class="animate-on-scroll">
+                    <div class="relative">
+                        <img src="resources/hero-study-space.jpg" alt="Study Environment" class="rounded-xl shadow-lg">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-xl"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center mt-16">
+                <div class="animate-on-scroll md:order-2">
+                    <h2 class="text-3xl font-bold text-sigma-charcoal mb-6">Our Vision</h2>
+                    <p class="text-sigma-gray text-lg mb-6 leading-relaxed">
+                        To become the leading educational hub in Amman, recognized for our commitment to academic excellence, innovative learning solutions, and transformative professional development programs that shape the future of education in Jordan.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-6 h-6 bg-sigma-teal rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <span class="text-sigma-gray">Premium learning environments</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-6 h-6 bg-sigma-teal rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <span class="text-sigma-gray">Expert-led professional courses</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-6 h-6 bg-sigma-teal rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <span class="text-sigma-gray">Supportive academic community</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="animate-on-scroll md:order-1">
+                    <div class="bg-sigma-light rounded-xl p-8">
+                        <h3 class="text-2xl font-bold text-sigma-charcoal mb-6">Our Values</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="font-semibold text-sigma-teal mb-2">Excellence</h4>
+                                <p class="text-sigma-gray text-sm">We strive for the highest standards in everything we do, from our facilities to our educational programs.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sigma-teal mb-2">Innovation</h4>
+                                <p class="text-sigma-gray text-sm">We continuously seek new ways to enhance the learning experience and meet evolving educational needs.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sigma-teal mb-2">Community</h4>
+                                <p class="text-sigma-gray text-sm">We foster a supportive environment where students and professionals can connect, collaborate, and grow together.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sigma-teal mb-2">Accessibility</h4>
+                                <p class="text-sigma-gray text-sm">We believe quality education should be accessible to all, offering flexible options to meet diverse needs.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Timeline -->
+    <section class="py-16 bg-sigma-light">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-sigma-charcoal mb-4">
+                    Our <span class="text-gradient">Journey</span>
+                </h2>
+                <p class="text-xl text-sigma-gray max-w-3xl mx-auto">
+                    From a simple idea to a thriving educational community - our story of growth and impact.
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="space-y-12">
+                    <div class="timeline-item animate-on-scroll">
+                        <div class="bg-white rounded-xl p-6 shadow-lg">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-sigma-teal rounded-lg flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-sigma-charcoal">2020 - The Beginning</h3>
+                                    <p class="text-sigma-gray">Foundation Year</p>
+                                </div>
+                            </div>
+                            <p class="text-sigma-gray">
+                                Sigma Study House was founded with a simple vision: to create the ideal learning environment for students in Amman. We started with 5 private study rooms and a commitment to excellence.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item animate-on-scroll">
+                        <div class="bg-white rounded-xl p-6 shadow-lg">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-sigma-coral rounded-lg flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-sigma-charcoal">2021 - Growing Community</h3>
+                                    <p class="text-sigma-gray">Expansion Phase</p>
+                                </div>
+                            </div>
+                            <p class="text-sigma-gray">
+                                We expanded our facilities to include meeting rooms and collaborative spaces. Our community grew to over 200 active members, and we introduced our first professional development courses.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item animate-on-scroll">
+                        <div class="bg-white rounded-xl p-6 shadow-lg">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-sigma-sage rounded-lg flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-sigma-charcoal">2022 - Educational Excellence</h3>
+                                    <p class="text-sigma-gray">Course Development</p>
+                                </div>
+                            </div>
+                            <p class="text-sigma-gray">
+                                We launched our comprehensive medical and cybersecurity programs, partnering with industry experts to deliver cutting-edge education. Student satisfaction reached 98%.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item animate-on-scroll">
+                        <div class="bg-white rounded-xl p-6 shadow-lg">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-sigma-charcoal rounded-lg flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-sigma-charcoal">2023 - Recognition & Growth</h3>
+                                    <p class="text-sigma-gray">Industry Recognition</p>
+                                </div>
+                            </div>
+                            <p class="text-sigma-gray">
+                                Sigma Study House became recognized as one of Amman's premier educational facilities. We expanded to 25 study rooms and introduced advanced technology integration in all our spaces.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item animate-on-scroll">
+                        <div class="bg-white rounded-xl p-6 shadow-lg">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-gradient-to-r from-sigma-teal to-sigma-coral rounded-lg flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-sigma-charcoal">2024-2025 - Future Forward</h3>
+                                    <p class="text-sigma-gray">Innovation & Expansion</p>
+                                </div>
+                            </div>
+                            <p class="text-sigma-gray">
+                                Today, we serve over 500 active members with a 98% satisfaction rate. We're continuously innovating our spaces and expanding our course offerings to meet the evolving needs of modern learners.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-sigma-charcoal mb-4">
+                    Meet Our <span class="text-gradient">Team</span>
+                </h2>
+                <p class="text-xl text-sigma-gray max-w-3xl mx-auto">
+                    Dedicated professionals committed to providing exceptional educational experiences and support.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Team Member 1 -->
+                <div class="team-card card-hover h-80 animate-on-scroll">
+                    <div class="team-card-inner">
+                        <div class="team-card-front bg-sigma-light p-6 flex flex-col items-center justify-center">
+                            <div class="w-24 h-24 bg-sigma-teal rounded-full flex items-center justify-center mb-4">
+                                <span class="text-white font-bold text-2xl">DR</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-sigma-charcoal mb-2">Dr. Rania Hassan</h3>
+                            <p class="text-sigma-gray mb-4">Medical Program Director</p>
+                            <div class="flex space-x-2">
+                                <span class="bg-sigma-teal text-white px-3 py-1 rounded-full text-xs">MD</span>
+                                <span class="bg-sigma-sage text-white px-3 py-1 rounded-full text-xs">PhD</span>
+                            </div>
+                        </div>
+                        <div class="team-card-back">
+                            <h3 class="text-xl font-bold mb-4">Dr. Rania Hassan</h3>
+                            <p class="text-sm mb-4">Leading our medical education programs with 15 years of clinical experience and academic research.</p>
+                            <div class="space-y-2">
+                                <div class="flex items-center text-sm">
+                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                    Jordan University Hospital
+                                </div>
+                                <div class="flex items-center text-sm">
+                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                    </svg>
+                                    50+ Published Papers
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="team-card card-hover h-80 animate-on-scroll">
+                    <div class="team-card-inner">
+                        <div class="team-card-front bg-sigma-light p-6 flex flex-col items-center justify-center">
+                            <div class="w-24 h-24 bg-sigma-coral rounded-full flex items-center justify-center mb-4">
+                                <span class="text-white font-bold text-2xl">AK</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-sigma-charcoal mb-2">Ahmad Khalil</h3>
+                            <p class="text-sigma-gray mb-4">Cybersecurity Lead</p>
+                            <div class="flex space-x-2">
+                                <span class="bg-sigma-coral text-white px-3 py-1 rounded-full text-xs">CISSP</span>
+                                <span class="bg-sigma-sage text-white px-3 py-1 rounded-full text-xs">CEH</span>
+                            </div>
+                        </div>
+                        <div class="team-card-back">
+                            <h3 class="text-xl font-bold mb-4">Ahmad Khalil</h3>
+                            <p class="text-sm mb-4">Cybersecurity expert with 12 years of experience in ethical hacking and security consulting.</p>
+                            <div class="space-y-2">
+                                <div class="flex items-center text-sm">
+                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m8 0H8m8 0v6a2 2 0 01-2 2H10a2 2 0 01-2-2V6m8 0V4a2 2 0 00-2-2H10a2 2 0 00-2 2v2"></path>
+                                    </svg>
+                                    Security Consultant
+                                </div>
+                                <div class="flex items-center text-sm">
+                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                                    </svg>
+                                    200+ Security Audits
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="team-card card-hover h-80 animate-on-scroll">
+                    <div class="team-card-inner">
+                        <div class="team-card-front bg-sigma-light p-6 flex flex-col items-center justify-center">
+                            <div class="w-24 h-24 bg-sigma-sage rounded-full flex items-center justify-center mb-4">
+                                <span class="text-white font-bold text-2xl">LH</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-sigma-charcoal mb-2">Lina Hassan</h3>
+                            <p class="text-sigma-gray mb-4">Operations Manager</p>
+                            <div class="flex space-x-2">
+                                <span class="bg-sigma-sage text-white px-3 py-1 rounded-full text-xs">MBA</span>
+                                <span class="bg-sigma-teal text-white px-3 py-1 rounded-full text-xs">PMP</span>
+                            </div>
+                        </div>
+                        <div class="team-card-back">
+                            <h3 class="text-xl font-bold mb-4">Lina Hassan</h3>
+                            <p class="text-sm mb-4">Operations expert ensuring smooth facility management and exceptional student experience.</p>
+                            <div class="space-y-2">
+                                <div class="flex items-center text-sm">
+                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                                    </svg>
+                                    Facility Operations
+                                </div>
+                                <div class="flex items-center text-sm">
+                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                    </svg>
+                                    500+ Happy Members
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facility Tour -->
+    <section class="py-16 bg-sigma-light">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-sigma-charcoal mb-4">
+                    Virtual <span class="text-gradient">Facility Tour</span>
+                </h2>
+                <p class="text-xl text-sigma-gray max-w-3xl mx-auto">
+                    Explore our modern facilities designed for optimal learning and collaboration.
+                </p>
+            </div>
+            
+            <div class="relative bg-white rounded-xl overflow-hidden shadow-lg animate-on-scroll">
+                <img src="resources/hero-study-space.jpg" alt="Facility Layout" class="w-full h-96 object-cover">
+                
+                <!-- Interactive Hotspots -->
+                <div class="facility-hotspot" style="top: 30%; left: 20%;">
+                    <div class="facility-tooltip">Private Study Rooms</div>
+                </div>
+                
+                <div class="facility-hotspot" style="top: 40%; left: 60%;">
+                    <div class="facility-tooltip">Meeting Rooms</div>
+                </div>
+                
+                <div class="facility-hotspot" style="top: 60%; left: 40%;">
+                    <div class="facility-tooltip">Collaborative Lounge</div>
+                </div>
+                
+                <div class="facility-hotspot" style="top: 25%; left: 75%;">
+                    <div class="facility-tooltip">Coffee Station</div>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
+                <div class="bg-white rounded-xl p-6 text-center shadow-lg animate-on-scroll">
+                    <div class="w-12 h-12 bg-sigma-teal rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-sigma-charcoal mb-2">25 Study Rooms</h3>
+                    <p class="text-sigma-gray text-sm">Private, quiet spaces for focused learning</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 text-center shadow-lg animate-on-scroll">
+                    <div class="w-12 h-12 bg-sigma-coral rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-sigma-charcoal mb-2">8 Meeting Rooms</h3>
+                    <p class="text-sigma-gray text-sm">Equipped for group collaboration</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 text-center shadow-lg animate-on-scroll">
+                    <div class="w-12 h-12 bg-sigma-sage rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-sigma-charcoal mb-2">High-Speed WiFi</h3>
+                    <p class="text-sigma-gray text-sm">Gigabit internet throughout facility</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 text-center shadow-lg animate-on-scroll">
+                    <div class="w-12 h-12 bg-sigma-charcoal rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-sigma-charcoal mb-2">24/7 Access</h3>
+                    <p class="text-sigma-gray text-sm">Flexible scheduling for all members</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16 bg-sigma-teal">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+                    Ready to Start Your Journey?
+                </h2>
+                <p class="text-xl text-white/90 mb-8 max-w-3xl mx-auto">
+                    Join our community of learners and take the next step in your academic and professional development.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="rooms.html" class="bg-white text-sigma-teal px-8 py-4 rounded-lg font-semibold text-lg hover:bg-sigma-light transition-colors">
+                        Book a Room
+                    </a>
+                    <a href="courses.html" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-sigma-teal transition-colors">
+                        Browse Courses
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-sigma-charcoal text-white py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="mb-6">
+                    <img src="resources/logo-sigma.png" alt="Sigma Study House" class="h-12 w-auto mx-auto mb-4">
+                    <p class="text-gray-300 max-w-2xl mx-auto">
+                        Premium study spaces and professional courses designed to support your academic and professional growth in Amman, Jordan.
+                    </p>
+                </div>
+                
+                <div class="border-t border-gray-600 pt-6">
+                    <p class="text-gray-400">
+                        © 2025 Sigma Study House. All rights reserved. | 
+                        <span class="text-sigma-coral">Powered by Innovation</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-top-btn" onclick="scrollToTop()" class="fixed bottom-8 right-8 w-12 h-12 bg-sigma-teal text-white rounded-full shadow-lg hover:bg-sigma-coral transition-all duration-300 z-40">
+        <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+        </svg>
+    </button>
+
+    <!-- Scripts -->
+    <script src="main.js"></script>
+</body>
+</html>
